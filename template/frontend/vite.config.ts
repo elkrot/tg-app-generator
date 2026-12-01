@@ -17,8 +17,8 @@ server: {
         port: 443,
     },
     https: {
-      key: fs.readFileSync('./.cert/localhost-key.pem'),
-      cert: fs.readFileSync('./.cert/localhost.pem'),
+      key: readFileSync('./.cert/localhost-key.pem'),
+      cert: readFileSync('./.cert/localhost.pem'),
     },
   },
 })

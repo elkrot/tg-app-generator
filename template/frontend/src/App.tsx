@@ -6,9 +6,10 @@ import { getAuth, signInWithCustomToken } from 'firebase/auth';
 async function loginWithTelegram(): Promise<string> {
   const initData = window.Telegram.WebApp.initData;
   const logs: string[] = ["🚀 Начало авторизации\n"];
-  
+  console.log("✅ loginWithTelegram!");
   try {
     logs.push("📤 Отправка запроса к Firebase Function...\n");
+	
     const response = await fetch("http:localhost:5001/tgapplication-elkrot/us-central1/authTelegram", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -55,7 +56,7 @@ function App() {
       if (window.Telegram?.WebApp) {
         const tg = window.Telegram.WebApp;
         tg.ready();
-        
+        console.log("✅ Авторизация через Telegram!");
         const log = await loginWithTelegram();
         setAuthLog(log);
         console.log(log);
@@ -205,4 +206,5 @@ function App() {
 }
 
 export default App;
+
 

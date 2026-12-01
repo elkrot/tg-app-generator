@@ -1,13 +1,13 @@
-
-
 import { onRequest } from "firebase-functions/v2/https";
 import * as admin from "firebase-admin";
 import { getAuth } from "firebase-admin/auth";
 import { getFirestore, FieldValue } from "firebase-admin/firestore";
 import * as crypto from "crypto";
 import { defineSecret } from "firebase-functions/params";
-
+import * as logger from "firebase-functions/logger";
 // Инициализация Firebase Admin
+
+logger.info("module loaded");  
 admin.initializeApp();
 const auth = getAuth();
 const firestore = getFirestore();
@@ -23,11 +23,13 @@ interface TelegramUser {
 }
 
 export const authTelegram = onRequest(
-  { secrets: [TELEGRAM_BOT_TOKEN] },
+  { secrets: [TELEGRAM_BOT_TOKEN] ,
+  cors: true},
   async (req, res) => {
     // Установка CORS заголовков
-    res.set("Access-Control-Allow-Origin", "*");
-    
+  //  res.set("Access-Control-Allow-Origin", "*");
+     logger.info("authTelegram called", { method: req.method });
+    logger.debug("body keys", Object.keys(req.body ?? {}));
     if (req.method !== "POST") {
       res.status(405).send("Method Not Allowed");
       return;
@@ -105,3 +107,4 @@ function validateTelegramWebAppData(initData: string, botToken: string): boolean
 
   return checkHash === hash;
 }
+

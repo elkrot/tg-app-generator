@@ -2,7 +2,8 @@
 import { initializeApp  } from "firebase/app";
 import { getFirestore, connectFirestoreEmulator } from "firebase/firestore";
 import { getFunctions, connectFunctionsEmulator } from "firebase/functions";
-import { getAuth  } from "firebase/auth";
+import { getAuth, connectAuthEmulator } from "firebase/auth";
+
 
 // Your web app's Firebase configuration
 const firebaseConfig = {
@@ -13,17 +14,20 @@ const firebaseConfig = {
   messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
   appId: import.meta.env.VITE_FIREBASE_APP_ID
 };
-
+console.log("✅ Firebase configuration");
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
 
 export const db  = getFirestore(app);
 export const auth  = getAuth(app);
 export default app;
-export const functions = getFunctions(app);
-
+export const functions = app ? getFunctions(app) : null;
+console.log("✅ Firebase function 1" + functions?"+":"-");
 // Подключаем локальные эмуляторы в режиме разработки
-if (import.meta.env.DEV) {
+if (functions && import.meta.env.DEV) {
+console.log("✅ Firebase локально");
   connectFirestoreEmulator(db, '127.0.0.1', 8080);
   connectFunctionsEmulator(functions, '127.0.0.1', 5001);
+  connectAuthEmulator(auth, "http://127.0.0.1:9099");
+  console.log("✅ Firebase эмулятор подключился");
 }

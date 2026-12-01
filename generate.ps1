@@ -12,14 +12,14 @@ $templatesFullPath = (Resolve-Path $TemplateRoot).Path
 
 Get-ChildItem $TemplateRoot -Recurse  -File |
     Where-Object {
-        $_.Name -like '*.tsx.tpl' -or
-        $_.Name -like '*.ts.tpl' -or
-		$_.Name -like '*.html.tpl' -or
-		$_.Name -like '*.css.tpl' -or
-        $_.Name -like '*.json.tpl' -or
-		$_.Name -like '*.env'-or
+        $_.Name -like '*.tsx' -or
+        $_.Name -like '*.ts' -or
+		$_.Name -like '*.html' -or
+		$_.Name -like '*.css' -or
+        $_.Name -like '*.json' -or
+		$_.Name -like '*.example'-or
 		$_.Name -like '.gitignore'-or
-		$_.Name -like '*.local'	
+		$_.Name -like '*.tpl'	
     } | ForEach-Object {
     # относительный путь
     $relativePath = $_.FullName.Substring($templatesFullPath.Length)

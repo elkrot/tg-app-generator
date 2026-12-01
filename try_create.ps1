@@ -2,7 +2,7 @@
 $CurrentDir = Get-Location
 try {
 
-$defaultAppName = "tg-app-x"
+$defaultAppName = "tg-app"
 
 # Запрашиваем ввод у пользователя
 $AppName = Read-Host -Prompt "Введите название приложения (по умолчанию '$defaultAppName')"
